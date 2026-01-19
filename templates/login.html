@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kod bilan kirish</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e0f7fa 0%, #e8f5e9 100%);
+        }
+
+        .container {
+            max-width: 400px;
+            width: 100%;
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h2 {
+            color: #2e7d32;
+            font-size: 26px;
+            font-weight: 600;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            transform: translateY(-50%);
+            color: #a5d6a7;
+            font-size: 18px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 20px;
+            letter-spacing: 4px;
+            text-align: center;
+            background: #f9f9f9;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #4caf50;
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.15);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #4caf50, #2e7d32);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+        }
+
+        .error-msg {
+            color: #d32f2f;
+            background: #ffebee;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 15px;
+            text-align: center;
+            border: 1px solid #ffcdd2;
+        }
+
+        .telegram-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .telegram-link a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .telegram-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>🔐 Kirish</h2>
+        <p>Telegram botdan olgan 6 xonali kodni kiriting</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% if error %}
+            <div class="error-msg">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <div class="input-group">
+            <i class="fas fa-shield-alt"></i>
+            <input 
+                type="text"
+                name="code"
+                placeholder="••••••"
+                maxlength="6"
+                pattern="[0-9]{6}"
+                required
+                autofocus
+            >
+        </div>
+
+        <button type="submit" class="btn">Kirish</button>
+    </form>
+
+    <div class="telegram-link">
+        Kod yo'qmi? 
+        <a href="https://t.me/vertificationsrobot" target="_blank">
+            <i class="fab fa-telegram"></i> Botga o'tish
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
